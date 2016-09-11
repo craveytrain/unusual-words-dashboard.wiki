@@ -41,12 +41,12 @@ Create a dashboard that surfaces the 100 most "unusual words" found in Auth0 art
 
 ## Data flow
 1. User requests dashboard
-1. Server responds to user with app chrome (e.g., header, footer, page structure) and throbber letting user know system is processing
-1. Client requests articles API through server proxy
 1. Server requests articles from API
+1. Server responds to user with app chrome (e.g., header, footer, page structure) and throbber letting user know system is processing
+1. Client opens up web socket with server
 1. Articles API responds to server
-1. Server returns articles to client
-1. Client parses, determines, and displays "unusual" words
+1. Server parses, determines, and displays "unusual" words
+1. Server returns articles to client via web socket 
 1. User clicks on word to see synonym
 1. Client requests synonyms for unsual words from bing
 1. Bing responds with synonyms of unusual word to client
